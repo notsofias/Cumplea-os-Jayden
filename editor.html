@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor | Jayden's Race Day</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111319;color:white;font-family:Arial,sans-serif;padding:20px}
+main{max-width:650px;margin:auto}
+h1{color:#ed3038;text-align:center}
+h2{font-size:18px;color:#ffd12e}
+p{color:#bbb;line-height:1.5}
+.card{background:#22252e;padding:20px;border-radius:14px;margin:16px 0}
+label{display:block;font-weight:bold;margin:13px 0 6px}
+input,textarea{width:100%;padding:12px;border:1px solid #555;
+border-radius:8px;background:#15171d;color:white;font-size:15px}
+textarea{min-height:75px;resize:vertical}
+button{width:100%;padding:15px;border:0;border-radius:8px;
+background:#e52d35;color:white;font-size:15px;font-weight:bold;
+margin-top:15px;cursor:pointer}
+.secondary{background:#ffd12e;color:#171717}
+.preview{padding:20px;text-align:center;background:#17191f;
+border:2px solid #e52d35;border-radius:12px;margin-top:15px}
+.preview img{max-width:100%;max-height:180px;object-fit:contain}
+small{color:#aaa}
+</style>
+</head>
+<body>
+<main>
+<h1>🏎️ JAYDEN'S RACE DAY</h1>
+<p style="text-align:center">Panel de personalización de tu invitación</p>
+
+<div class="card">
+<h2>🏁 Datos del cumpleañero</h2>
+<label>Nombre</label>
+<input id="name" value="Jayden">
+<label>Edad</label>
+<input id="age" value="2">
+<label>Fecha</label>
+<input id="date" value="2026-12-27" type="date">
+<label>Hora</label>
+<input id="time" value="12:00">
+<label>Lugar</label>
+<input id="venue" value="Salón Los Meqy">
+<label>Enlace de Google Maps</label>
+<input id="maps" placeholder="Pega aquí tu enlace de Maps">
+</div>
+
+<div class="card">
+<h2>✍️ Personaliza los textos</h2>
+<label>Título principal</label>
+<input id="headline" value="¡TURNS TWO!">
+<label>Frase de bienvenida</label>
+<textarea id="welcome">¡Enciendan sus motores! Nuestro pequeño campeón está de fiesta y tú estás invitado a esta gran aventura.</textarea>
+<label>Frase de despedida</label>
+<textarea id="closing">Gracias por ser parte de esta aventura y acompañar a Jayden en un día tan especial.</textarea>
+</div>
+
+<div class="card">
+<h2>🎨 Colores de la invitación</h2>
+<label>Color principal</label>
+<input id="red" type="color" value="#e51e27">
+<label>Color de fondo</label>
+<input id="black" type="color" value="#101114">
+<label>Color de detalles</label>
+<input id="yellow" type="color" value="#ffd12e">
+</div>
+
+<div class="card">
+<h2>🖼️ Fotografías</h2>
+<p>Utiliza enlaces directos a imágenes que tengas permiso de utilizar.</p>
+<label>Imagen de portada</label>
+<input id="heroImage" type="url" placeholder="https://...">
+<label>Imagen del cumpleañero</label>
+<input id="childImage" type="url" placeholder="https://...">
+<label>Imagen final</label>
+<input id="finalImage" type="url" placeholder="https://...">
+</div>
+
+<div class="card">
+<h2>✨ Vista previa</h2>
+<div class="preview">
+<img id="previewImage" alt="Vista previa" hidden>
+<h1 id="previewName">JAYDEN</h1>
+<h2 id="previewHeadline">¡TURNS TWO!</h2>
+<p id="previewWelcome"></p>
+<strong id="previewDate"></strong>
+</div>
+</div>
+
+<button class="secondary" onclick="preview()">👀 ACTUALIZAR VISTA PREVIA</button>
+<button onclick="downloadConfig()">💾 DESCARGAR MIS CAMBIOS</button>
+
+<p style="text-align:center;margin-top:20px">
+<small>Jayden's Race Day · Personalización</small>
+</p>
+</main>
+
+<script>
+const fields = [
+'name','age','date','time','venue','maps',
+'headline','welcome','closing',
+'red','black','yellow',
+'heroImage','childImage','finalImage'
+];
+
+function getConfig(){
+ const config={};
+ fields.forEach(id=>{
+   config[id]=document.getElementById(id).value;
+ });
+ return config;
+}
+
+function preview(){
+ const c=getConfig();
+ document.getElementById('previewName').textContent=c.name.toUpperCase();
+ document.getElementById('previewHeadline').textContent=c.headline;
+ document.getElementById('previewWelcome').textContent=c.welcome;
+ document.getElementById('previewDate').textContent=
+   c.date+' · '+c.time+' · '+c.venue;
+
+ const img=document.getElementById('previewImage');
+ if(c.heroImage){
+   img.src=c.heroImage;
+   img.hidden=false;
+ }else{
+   img.hidden=true;
+ }
+ document.querySelector('.preview').style.background=c.black;
+ document.getElementById('previewName').style.color=c.red;
+ document.getElementById('previewHeadline').style.color=c.yellow;
+}
+
+function downloadConfig(){
+ const config=getConfig();
+ const blob=new Blob(
+   [JSON.stringify(config,null,2)],
+   {type:'application/json'}
+ );
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;
+ a.download='config.json';
+ a.click();
+ URL.revokeObjectURL(url);
+ alert('¡Listo! Se descargó config.json. Ahora súbelo a tu repositorio de GitHub.');
+}
+
+preview();
+</script>
+</body>
+</html>
