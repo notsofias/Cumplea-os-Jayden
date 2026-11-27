@@ -1,0 +1,18 @@
+
+{
+  "name": "Jayden",
+  "age": "2",
+  "date": "2026-12-27",
+  "time": "12:00",
+  "venue": "Salón Los Meqy",
+  "maps": "https://www.google.com/maps",
+  "headline": "¡TURNS TWO!",
+  "welcome": "¡Enciendan sus motores! Nuestro pequeño campeón está de fiesta y tú estás invitado a esta gran aventura.",
+  "closing": "Gracias por ser parte de esta aventura y acompañar a Jayden en un día tan especial.",
+  "red": "#e51e27",
+  "black": "#101114",
+  "yellow": "#ffd12e",
+  "heroImage": "",
+  "childImage": "",
+  "finalImage": ""
+}
