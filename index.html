@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jayden Turns Two | Race Day</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Nunito:wght@400;700;900&display=swap');
+
+:root {
+  --red: #e51e27;
+  --yellow: #ffd12e;
+  --black: #101114;
+  --white: #fff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--black);
+  color: white;
+  font-family: Nunito, sans-serif;
+  overflow-x: hidden;
+}
+h1,h2,.racing {
+  font-family: 'Black Ops One', cursive;
+  font-weight: normal;
+}
+section { padding: 75px 22px; text-align: center; }
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 60%, #812024 0%, transparent 60%),
+    linear-gradient(150deg,#08090c,#242329 65%,#090a0d);
+}
+.hero:before {
+  content: "95";
+  position: absolute;
+  font-family: 'Black Ops One';
+  font-size: min(85vw,500px);
+  color: #ffffff09;
+  z-index: 0;
+}
+.hero-content { position: relative; z-index: 1; padding: 25px; }
+.tag {
+  color: var(--yellow);
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: 900;
+}
+h1 {
+  font-size: clamp(48px,13vw,100px);
+  line-height: .95;
+  margin: 18px 0;
+  color: white;
+  text-shadow: 4px 5px 0 var(--red);
+}
+.hero h2 {
+  color: var(--yellow);
+  font-size: clamp(23px,6vw,42px);
+  margin: 12px 0;
+}
+.car {
+  font-size: 90px;
+  display: block;
+  margin: 24px auto;
+  animation: drive 2.5s ease-in-out infinite;
+  filter: drop-shadow(0 10px 12px #000);
+}
+@keyframes drive {
+  0%,100% { transform: translateX(-8px) rotate(-2deg); }
+  50% { transform: translateX(8px) rotate(2deg); }
+}
+.btn {
+  display: inline-block;
+  padding: 15px 24px;
+  margin: 10px 5px;
+  border-radius: 7px;
+  background: var(--red);
+  color: white;
+  text-decoration: none;
+  font-weight: 900;
+  letter-spacing: 1px;
+  box-shadow: 0 5px 0 #8e1018;
+  transition: .2s;
+}
+.btn:active { transform: translateY(4px); box-shadow: none; }
+.btn.yellow { background: var(--yellow); color: #171717; box-shadow: 0 5px 0 #a77b00; }
+.checker {
+  height: 13px;
+  background: repeating-conic-gradient(#fff 0 25%,#171717 0 50%) 0 0/26px 26px;
+}
+.red-section { background: var(--red); }
+.dark-section { background: #17191f; }
+.yellow { color: var(--yellow); }
+h2 { font-size: clamp(29px,7vw,46px); margin: 0 0 18px; }
+p { line-height: 1.8; max-width: 540px; margin: 12px auto; }
+.number {
+  font-family: 'Black Ops One';
+  font-size: 100px;
+  color: var(--yellow);
+  text-shadow: 5px 5px #8e1018;
+}
+.info {
+  max-width: 450px;
+  margin: 30px auto;
+  background: #252830;
+  border: 2px solid #444750;
+  border-radius: 15px;
+  padding: 24px;
+  text-align: left;
+}
+.info-item {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #454750;
+}
+.info-item:last-child { border: 0; }
+.info-icon { font-size: 28px; }
+.info small { color: var(--yellow); font-weight: 900; letter-spacing: 1px; }
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: 30px auto;
+}
+.time-box {
+  background: #252830;
+  border: 1px solid #555;
+  border-radius: 10px;
+  padding: 15px 10px;
+  min-width: 72px;
+}
+.time-box strong {
+  display: block;
+  font-family: 'Black Ops One';
+  font-size: 30px;
+  color: var(--yellow);
+}
+.time-box span { font-size: 10px; letter-spacing: 1px; }
+.final {
+  background: linear-gradient(145deg,#9f111c,#17191f);
+}
+.final h2 { color: var(--yellow); }
+footer { padding: 25px; text-align: center; color: #aaa; font-size: 12px; }
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .8s, transform .8s;
+}
+.reveal.visible { opacity: 1; transform: none; }
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after { animation:none!important; transition:none!important; }
+  .reveal { opacity:1; transform:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="tag">🏁 SPECIAL RACE DAY · 2026 🏁</div>
+    <span class="car">🏎️</span>
+    <div class="tag">THE BIGGEST RACE OF THE YEAR</div>
+    <h1>JAYDEN</h1>
+    <h2>¡TURNS TWO!</h2>
+    <p>¡Enciendan sus motores! Nuestro pequeño campeón está de fiesta y tú estás invitado a esta gran aventura.</p>
+    <a class="btn yellow" href="#invitacion">🏁 ARRANCAR MOTORES</a>
+  </div>
+</div>
+
+<div class="checker"></div>
+
+<section class="red-section" id="invitacion">
+  <div class="reveal">
+    <div class="tag">PILOTO ESTRELLA</div>
+    <h2>¡EL CAMPEÓN DE LA FIESTA!</h2>
+    <div class="number">02</div>
+    <p>Dos años llenos de aventuras, sonrisas y momentos inolvidables.</p>
+    <p>Prepárate para celebrar con nuestro pequeño piloto favorito: <b>¡JAYDEN!</b></p>
+  </div>
+</section>
+
+<div class="checker"></div>
+
+<section class="dark-section">
+  <div class="reveal">
+    <div class="tag">SAVE THE DATE</div>
+    <h2>¡LA GRAN CARRERA!</h2>
+    <p>Marca tu calendario. ¡Tenemos una cita en la pista!</p>
+    <div class="info">
+      <div class="info-item">
+        <span class="info-icon">📅</span>
+        <div><small>FECHA</small><br><b>DOMINGO 27 DE DICIEMBRE, 2026</b></div>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">⏰</span>
+        <div><small>HORA DE SALIDA</small><br><b>12:00 PM</b></div>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">📍</span>
+        <div><small>PISTA DE CELEBRACIÓN</small><br><b>SALÓN LOS MEQY</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="red-section">
+  <div class="reveal">
+    <div class="tag">COUNTDOWN TO RACE DAY</div>
+    <h2>¡LA CUENTA REGRESIVA!</h2>
+    <p>El semáforo está a punto de ponerse en verde...</p>
+    <div class="countdown">
+      <div class="time-box"><strong id="days">00</strong><span>DÍAS</span></div>
+      <div class="time-box"><strong id="hours">00</strong><span>HORAS</span></div>
+      <div class="time-box"><strong id="minutes">00</strong><span>MINUTOS</span></div>
+      <div class="time-box"><strong id="seconds">00</strong><span>SEGUNDOS</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="checker"></div>
+
+<section class="dark-section">
+  <div class="reveal">
+    <div class="tag">FIND THE TRACK</div>
+    <h2>¿DÓNDE ES LA CARRERA?</h2>
+    <span style="font-size:55px">📍</span>
+    <h2 class="yellow">SALÓN LOS MEQY</h2>
+    <p>¡Encuentra la pista y acompáñanos a celebrar los dos añitos de Jayden!</p>
+    <a class="btn yellow" id="mapsButton" href="https://www.google.com/maps" target="_blank" rel="noopener">📍 VER UBICACIÓN EN GOOGLE MAPS</a>
+    <p style="font-size:12px;color:#aaa">El enlace de ubicación puede actualizarse cuando tengas la dirección exacta.</p>
+  </div>
+</section>
+
+<section class="final">
+  <div class="reveal">
+    <div class="tag">95 · RACE DAY · 02</div>
+    <span class="car">🏎️</span>
+    <h2>¡NOS VEMOS EN LA META!</h2>
+    <p>Gracias por ser parte de esta aventura y acompañar a Jayden en un día tan especial.</p>
+    <h2>KA-CHOW! 🏁</h2>
+    <p><b>JAYDEN'S SECOND BIRTHDAY</b></p>
+  </div>
+</section>
+
+<div class="checker"></div>
+<footer>JAYDEN'S RACE DAY · 27 DICIEMBRE 2026 ❤️</footer>
+
+<script>
+// CUENTA REGRESIVA
+// Hora local del dispositivo del invitado.
+const target = new Date(2026, 11, 27, 12, 0, 0).getTime();
+
+function updateCountdown() {
+  const now = Date.now();
+  const distance = target - now;
+  if (distance <= 0) {
+    document.querySelector('.countdown').innerHTML =
+      '<h2>¡HOY ES LA GRAN CARRERA! 🏁</h2>';
+    return;
+  }
+  document.getElementById('days').textContent =
+    Math.floor(distance / 86400000);
+  document.getElementById('hours').textContent =
+    Math.floor(distance % 86400000 / 3600000);
+  document.getElementById('minutes').textContent =
+    Math.floor(distance % 3600000 / 60000);
+  document.getElementById('seconds').textContent =
+    Math.floor(distance % 60000 / 1000);
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// REEMPLAZA ESTA DIRECCIÓN CUANDO TENGAS LA UBICACIÓN:
+const MAPS_URL = "https://www.google.com/maps";
+document.getElementById("mapsButton").href = MAPS_URL;
+
+// ANIMACIONES AL DESPLAZARSE
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
